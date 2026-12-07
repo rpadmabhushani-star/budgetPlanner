@@ -1,0 +1,18 @@
+$radius-lg: 24px;
+$radius-md: 16px;
+$radius-sm: 12px;
+$sidebar-w: 240px;
+
+$bp-tablet: 1100px;
+$bp-mobile: 760px;
+
+@mixin tablet {
+  @media (max-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+@mixin mobile {
+  @media (max-width: #{$bp-mobile}) {
+    @content;
+  }
+}

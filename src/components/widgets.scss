@@ -1,0 +1,214 @@
+@use '../styles/variables' as *;
+
+.round {
+  border-radius: 50%;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+    }
+  }
+  &__value {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 6px;
+    .muted {
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+  }
+  &__foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+}
+
+.donut-card {
+  container-type: inline-size;
+}
+
+.donut {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 190px;
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  &__legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 12px;
+    li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+  }
+  &__chart {
+    position: relative;
+    height: 190px;
+  }
+  &__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    small {
+      font-size: 10px;
+    }
+    strong {
+      font-size: 18px;
+    }
+  }
+}
+
+.goal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.goal-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  .span-4 {
+    grid-column: span 4;
+  }
+  .span-3 {
+    grid-column: span 3;
+  }
+  .span-2 {
+    grid-column: span 2;
+  }
+  .span-1 {
+    grid-column: span 1;
+  }
+  @include tablet {
+    .span-4,
+    .span-3,
+    .span-2,
+    .span-1 {
+      grid-column: span 2;
+    }
+  }
+  @include mobile {
+    .span-4,
+    .span-3,
+    .span-2,
+    .span-1 {
+      grid-column: span 1;
+    }
+  }
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 16px;
+  .input {
+    max-width: 260px;
+  }
+  .select {
+    width: auto;
+  }
+}
+
+.widget-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  label {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+}
+
+@container (max-width: 340px) {
+  .donut {
+    grid-template-columns: 1fr;
+    &__chart {
+      order: -1;
+      height: 200px;
+    }
+    &__legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 10px;
+    }
+  }
+}
