@@ -29,3 +29,4 @@ npm run build    # type-check + production build
 - `src/pages/` – one file per route.
 - `src/styles/` + per-area `.scss` – CSS variables for theming, SCSS mixins for breakpoints.
 - Seed data is generated deterministically for the last 12 months (`src/data/seed.ts`). Use *Reset data* in the sidebar to restore it.
+# Budget-Planner
